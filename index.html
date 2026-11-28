@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nom-noms | Order Your Lunch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Decorative falling food & petals (filled by script.js) -->
+  <div class="doodles" id="doodles" aria-hidden="true"></div>
+
+  <header class="banner">
+    <span class="jp">ノムノム弁当</span>
+    <span class="badge">LUNCH TIME!</span>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>★ FRESH BENTO ★ PACKED WITH LOVE ★ 美味しい ★ NOM NOM NOM ★ BUILD YOUR OWN ★ いただきます ★&nbsp;</span>
+      <span>★ FRESH BENTO ★ PACKED WITH LOVE ★ 美味しい ★ NOM NOM NOM ★ BUILD YOUR OWN ★ いただきます ★&nbsp;</span>
+    </div>
+  </div>
+
+  <main class="app">
+
+    <!-- LEFT: allergen filter + the choices -->
+    <section class="menu">
+      <div class="tools">
+        <span class="label">Avoid these allergens:</span>
+        <div class="chips" id="chips" aria-label="Allergens to avoid"></div>
+      </div>
+      <div class="sticker" id="sticker">Drag a food into the tray</div>
+      <div class="note" id="note" role="status"></div>
+      <div class="wheel" id="wheel"></div>
+      <div class="fact">
+        <b>Did you know?</b>
+        <span id="fact-text"></span>
+      </div>
+    </section>
+
+    <!-- CENTER: the bento tray -->
+    <section class="stage">
+      <div class="stage-top">
+        <div class="mascot" aria-hidden="true">🐱</div>
+        <div class="bubble" id="bubble" role="status"></div>
+      </div>
+      <div class="tray-wrap">
+        <div class="tray" id="tray">
+          <div class="slot rice"   id="slot-rice"></div>
+          <div class="slot crunch" id="slot-crunch"></div>
+          <div class="slot green"  id="slot-green"></div>
+          <div class="slot grill"  id="slot-grill"></div>
+          <div class="slot pickle" id="slot-pickle"></div>
+          <div class="slot extra"  id="slot-extra"></div>
+        </div>
+        <div class="lid" id="lid"><span>NOM<br>NOMS</span></div>
+      </div>
+      <div class="stage-actions">
+        <div class="trash" id="trash">🗑️<small> Garbage</small></div>
+        <div class="meter" id="meter" aria-label="Tray fullness"></div>
+        <button class="btn hidden" id="pack">Pack it! 📦</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: the receipt + search/sort + stamp -->
+    <aside class="side">
+      <div class="receipt">
+        <h2>Nom-noms</h2>
+        <p class="small">Your lunch order</p>
+        <ul id="receipt-list"></ul>
+        <div class="total"><span>TOTAL</span><span id="total">$0.00</span></div>
+        <label class="pay">Pay with
+          <select id="payment" aria-label="Payment method">
+            <option value="cash">Cash</option>
+            <option value="gcash">GCash</option>
+            <option value="card">Card (+2% fee)</option>
+          </select>
+        </label>
+        <p class="payline" id="payline"></p>
+        <p class="thanks" id="thanks"></p>
+        <button class="btn hidden" id="restart">Order again</button>
+      </div>
+
+      <div class="finder">
+        <h3>Find your food</h3>
+        <input id="search" type="search" placeholder="Search the menu…" aria-label="Search the menu">
+        <select id="sort" aria-label="Sort dishes">
+          <option value="menu">Sort: menu order</option>
+          <option value="asc">Sort: price low → high</option>
+          <option value="desc">Sort: price high → low</option>
+          <option value="name">Sort: name A–Z</option>
+        </select>
+      </div>
+
+      <div class="stamp" aria-hidden="true">美味<small>CHEF APPROVED</small></div>
+    </aside>
+
+  </main>
+
+  <section class="lab">
+    <div class="panel">
+      <div class="belt" id="belt"><div class="belt-track"></div></div>
+      <p id="served"></p>
+    </div>
+    <div class="panel">
+      <h3>Data structure inspector</h3>
+      <div id="inspector"></div>
+    </div>
+  </section>
+
+  <script src="ds.js"></script>
+  <script src="oop.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
